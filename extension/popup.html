@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Refiner</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">✨ Refiner</div>
+            <div class="progress-indicator" id="progressIndicator" style="display: none;">
+                <span id="stepText">1 of 5</span>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progressBar"></div>
+                </div>
+            </div>
+        </header>
+
+        <main id="mainContent">
+            <!-- Initial State -->
+            <div id="initialView" class="view active">
+                <h1>Refine Your Prompt</h1>
+                <p class="subtitle">Transform your ideas into powerful prompts.</p>
+                <textarea id="initialInput" placeholder="What do you want to create? (e.g., A blog post about AI)"></textarea>
+                <button id="startBtn" class="btn primary">Start Refining</button>
+            </div>
+
+            <!-- Question State -->
+            <div id="questionView" class="view">
+                <div class="question-card">
+                    <h2 id="questionText">loading...</h2>
+                    <textarea id="answerInput" placeholder="Type your answer..."></textarea>
+                    <div class="actions">
+                        <button id="skipBtn" class="btn secondary">Skip</button>
+                        <button id="nextBtn" class="btn primary">Next</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final State -->
+            <div id="finalView" class="view">
+                <h2>Your Refined Prompt</h2>
+                <div class="result-container">
+                    <textarea id="finalPrompt" readonly></textarea>
+                    <button id="copyBtn" class="btn secondary">Copy to Clipboard</button>
+                </div>
+                <button id="restartBtn" class="btn text">Start Over</button>
+            </div>
+            
+            <!-- Loading State -->
+            <div id="loadingView" class="view">
+                <div class="spinner"></div>
+                <p>Thinking...</p>
+            </div>
+        </main>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>
